@@ -1,0 +1,183 @@
+ template: `
+<div class="page">
+
+  <header class="hero">
+    <div class="hero-icon">🏥</div>
+    <div class="hero-text">
+      <h1>Hospital Management</h1>
+      <p>Manage your hospital branches</p>
+    </div>
+    <div class="hero-tagline">
+      <span>♡</span>
+      Better Healthcare · Healthier Tomorrow
+    </div>
+  </header>
+
+  <main>
+    <!-- Dashboard Summary -->
+    <div class="dashboard-cards">
+      <div class="summary-card hospitals-card">
+        <div class="card-icon">🏥</div>
+        <div class="card-content">
+          <p>Total Hospitals</p>
+          <h2>{{ hospitals.length }}</h2>
+        </div>
+      </div>
+
+      <div class="summary-card branches-card">
+        <div class="card-icon">🏢</div>
+        <div class="card-content">
+          <p>Total Branches</p>
+          <h2>{{ branches.length }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <!-- Branch Management -->
+    <section class="content-card">
+      <div class="section-heading">
+        <div class="section-title">
+          <span class="section-icon">⌘</span>
+          <div>
+            <h2>Branches</h2>
+            <p>Manage all hospital branches in one place</p>
+          </div>
+        </div>
+
+        <button type="button"
+                class="add-button"
+                (click)="openAddForm()">
+          + Add New Branch
+        </button>
+      </div>
+
+      <!-- Add/Edit Form -->
+      <form *ngIf="showForm"
+            #branchForm="ngForm"
+            (ngSubmit)="saveBranch()"
+            class="branch-form">
+
+        <h3>{{ isEditing ? 'Edit Branch' : 'Add New Branch' }}</h3>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Branch Name</label>
+            <input type="text"
+                   name="branchName"
+                   [(ngModel)]="newBranch.branchName"
+                   placeholder="Enter branch name"
+                   required />
+          </div>
+
+          <div class="form-group">
+            <label>Hospital Name</label>
+            <select name="hospitalId"
+                    [(ngModel)]="newBranch.hospitalId"
+                    required>
+              <option [ngValue]="null" disabled>Select Hospital</option>
+              <option *ngFor="let hospital of hospitals"
+                      [ngValue]="hospital.hospitalId">
+                {{ hospital.hospitalName }}
+              </option>
+            </select>
+          </div>
+
+          <div class="form-group full-width">
+            <label>Description</label>
+            <input type="text"
+                   name="branchDescription"
+                   [(ngModel)]="newBranch.branchDescription"
+                   placeholder="Enter branch description"
+                   required />
+          </div>
+
+          <div class="form-group full-width">
+            <label>Address</label>
+            <input type="text"
+                   name="address"
+                   [(ngModel)]="newBranch.address"
+                   placeholder="Enter complete address"
+                   required />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="save-button"
+                  [disabled]="branchForm.invalid">
+            {{ isEditing ? 'Update Branch' : 'Save Branch' }}
+          </button>
+          <button type="button" class="cancel-button"
+                  (click)="resetForm()">
+            Cancel
+          </button>
+        </div>
+      </form>
+
+      <!-- Loading / Error -->
+      <p *ngIf="loading" class="status-message">
+        Loading branches...
+      </p>
+
+      <p *ngIf="error" class="error">
+        {{ error }}
+      </p>
+
+      <!-- Branch Table -->
+      <div class="table-wrapper" *ngIf="!loading && !error">
+        <div class="table-info">
+          <span>All Branches</span>
+          <span class="count-badge">{{ branches.length }} records</span>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Branch Name</th>
+              <th>Description</th>
+              <th>Address</th>
+              <th>Hospital Name</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let branch of branches">
+              <td>
+                <div class="branch-name">
+                  <span class="branch-dot"></span>
+                  <strong>{{ branch.branchName }}</strong>
+                </div>
+              </td>
+              <td>{{ branch.branchDescription }}</td>
+              <td>{{ branch.address }}</td>
+              <td>
+                <span class="hospital-badge">
+                  {{ branch.hospitalName || 'Not assigned' }}
+                </span>
+              </td>
+              <td>
+                <div class="action-buttons">
+                  <button type="button" class="edit-button"
+                          (click)="editBranch(branch)">
+                    ✎ Edit
+                  </button>
+                  <button type="button" class="delete-button"
+                          (click)="deleteBranch(branch)">
+                    ✕ Delete
+                  </button>
+                </div>
+              </td>
+            </tr>
+
+            <tr *ngIf="branches.length === 0">
+              <td colspan="5" class="empty-state">
+                No branches found. Add your first branch.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+  `,

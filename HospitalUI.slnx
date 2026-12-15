@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="../HospitalWebApi/HospitalWebApi.csproj" Id="8475859f-3591-4f17-9b9f-179b694a4a28" />
+  <Project Path="HospitalUI.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+</Solution>
